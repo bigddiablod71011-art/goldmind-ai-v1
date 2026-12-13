@@ -1,0 +1,468 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d16">
+<title>GoldMind AI — Research Terminal</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #090d16;
+  --panel: #111827;
+  --line: #253044;
+  --text: #edf2fa;
+  --muted: #91a0b7;
+  --gold: #e5b84b;
+  --blue: #82aaff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 80% -10%, #26304a 0, transparent 35%), var(--bg);
+  color: var(--text);
+  font: 15px/1.5 Inter, system-ui, sans-serif;
+}
+.wrap { max-width: 1120px; margin: auto; padding: 22px 16px 48px; }
+.top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+.brand { display:flex; align-items:center; gap:12px; }
+.mark {
+  width:42px; height:42px; border-radius:13px;
+  background:linear-gradient(145deg,#f5d77d,#a8751e);
+  display:grid; place-items:center; color:#17120a;
+  font-weight:900; font-size:20px;
+}
+.brand h1 { font-size:18px; letter-spacing:.11em; margin:0; }
+.brand p { margin:1px 0 0; color:var(--muted); font-size:12px; letter-spacing:.12em; }
+.pill,.tag {
+  border-radius:99px; padding:6px 11px;
+  font-size:11px; font-weight:800;
+}
+.pill { border:1px solid #6c5422; color:#f3d27b; background:#241d10; }
+.hero {
+  border:1px solid #3c3424;
+  background:linear-gradient(120deg,#1b1c20,#111827 65%);
+  border-radius:20px; padding:22px; margin-bottom:16px;
+}
+.eyebrow { font-size:11px; color:var(--gold); letter-spacing:.16em; font-weight:800; }
+.hero h2 { font-size:clamp(25px,5vw,38px); line-height:1.12; margin:8px 0; }
+.hero p { color:var(--muted); max-width:650px; margin:8px 0 0; }
+.grid { display:grid; grid-template-columns:repeat(12,1fr); gap:14px; }
+.card {
+  background:linear-gradient(180deg,var(--panel),#0d1421);
+  border:1px solid var(--line); border-radius:16px;
+  padding:17px; min-width:0;
+}
+.span-12 { grid-column:span 12; }
+.span-8 { grid-column:span 8; }
+.span-6 { grid-column:span 6; }
+.span-4 { grid-column:span 4; }
+.cardhead { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:13px; }
+.card h3 { font-size:14px; margin:0; }
+.sub { color:var(--muted); font-size:12px; }
+.tag { color:var(--blue); border:1px solid #33486c; padding:4px 8px; }
+.metric { font-size:26px; font-weight:750; letter-spacing:-.03em; }
+.statrow { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.stat { padding:12px; background:#0a111d; border:1px solid #202b3e; border-radius:12px; }
+.stat .sub { margin-bottom:5px; }
+.engine { display:flex; gap:12px; align-items:flex-start; }
+.engineicon {
+  width:38px; height:38px; border-radius:11px;
+  background:#292316; color:var(--gold);
+  display:grid; place-items:center; font-size:18px; flex:none;
+}
+.engine p { margin:5px 0 0; color:var(--muted); font-size:12px; }
+.list { display:grid; gap:9px; }
+.item { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid #202b3e; }
+.item:last-child { border:0; }
+.item strong { font-size:13px; }
+.item span { font-size:12px; color:var(--muted); text-align:right; }
+button,.filelabel {
+  border:1px solid #725a2c; background:#2b2415; color:#f2d17a;
+  border-radius:10px; padding:10px 13px; font:inherit;
+  font-size:12px; font-weight:700; cursor:pointer;
+}
+button.secondary { border-color:var(--line); background:#121b2b; color:var(--text); }
+input[type=file] { display:none; }
+.actions { display:flex; gap:9px; flex-wrap:wrap; align-items:center; }
+.notice {
+  padding:12px 14px; border:1px solid #544523;
+  background:#211b10; border-radius:12px;
+  color:#d9c58e; font-size:12px; margin-top:14px;
+}
+.empty { border:1px dashed #354158; border-radius:12px; padding:18px; text-align:center; color:var(--muted); font-size:12px; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th,td { text-align:left; padding:10px 8px; border-bottom:1px solid #202b3e; }
+th { color:var(--muted); font-weight:600; }
+td { color:#dce5f2; }
+footer { color:#718098; font-size:11px; text-align:center; margin-top:20px; }
+@media(max-width:760px) {
+  .span-8,.span-6,.span-4 { grid-column:span 12; }
+  .statrow { grid-template-columns:1fr; }
+  .hero { padding:18px; }
+  .wrap { padding:16px 12px 35px; }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">
+    <div class="mark">G</div>
+    <div>
+      <h1>GOLDMIND AI</h1>
+      <p>RESEARCH TERMINAL · XAUUSD</p>
+    </div>
+  </div>
+  <div class="pill">DEMO / RESEARCH ONLY</div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">DUAL INTELLIGENCE SYSTEM</div>
+  <h2>Research first.<br><span style="color:var(--gold)">Prove it with data.</span></h2>
+  <p>
+    One engine tests established strategies. A second machine-learning
+    engine studies historical patterns. Both must be evaluated on unseen
+    data before their research can be trusted.
+  </p>
+</section>
+
+<main class="grid">
+
+<section class="card span-8">
+  <div class="cardhead">
+    <h3>Market workspace</h3>
+    <span class="tag">XAUUSD</span>
+  </div>
+
+  <div class="statrow">
+    <div class="stat">
+      <div class="sub">Latest price</div>
+      <div class="metric" id="latestPrice">—</div>
+      <div class="sub">From uploaded CSV</div>
+    </div>
+    <div class="stat">
+      <div class="sub">Latest date</div>
+      <div class="metric" style="font-size:18px" id="latestDate">—</div>
+      <div class="sub">Historical data</div>
+    </div>
+    <div class="stat">
+      <div class="sub">Rows loaded</div>
+      <div class="metric" id="rowCount">0</div>
+      <div class="sub">CSV observations</div>
+    </div>
+  </div>
+
+  <div style="height:15px"></div>
+
+  <div class="empty" id="dataStatus">
+    No market data loaded yet. Upload a historical XAUUSD CSV to begin.
+  </div>
+
+  <div style="height:12px"></div>
+
+  <div class="actions">
+    <label class="filelabel" for="csvFile">Upload historical CSV</label>
+    <input id="csvFile" type="file" accept=".csv,text/csv">
+    <button class="secondary" id="clearData">Clear data</button>
+  </div>
+
+  <div class="sub" style="margin-top:9px">
+    Expected columns: date/time and close. Optional: open, high, low, volume.
+  </div>
+</section>
+
+<section class="card span-4">
+  <div class="cardhead">
+    <h3>Research assessment</h3>
+    <span class="tag">No live signals</span>
+  </div>
+
+  <div class="metric" style="color:var(--gold)">WAIT</div>
+
+  <p class="sub">
+    No assessment until valid data has been loaded and tested.
+    This status is not a trade instruction.
+  </p>
+
+  <div class="notice">
+    GoldMind does not place orders or connect to a live broker.
+    This build is a front-end prototype.
+  </div>
+</section>
+
+<section class="card span-6">
+  <div class="cardhead">
+    <h3>01 · Strategy engine</h3>
+    <span class="tag">RULE-BASED</span>
+  </div>
+
+  <div class="list">
+    <div class="engine">
+      <div class="engineicon">〽</div>
+      <div>
+        <strong>Moving averages</strong>
+        <p>Studies trend direction and moving-average relationships.</p>
+      </div>
+    </div>
+
+    <div class="engine">
+      <div class="engineicon">◉</div>
+      <div>
+        <strong>RSI</strong>
+        <p>Measures recent momentum; not a standalone decision rule.</p>
+      </div>
+    </div>
+
+    <div class="engine">
+      <div class="engineicon">⌁</div>
+      <div>
+        <strong>MACD</strong>
+        <p>Studies momentum shifts and trend context.</p>
+      </div>
+    </div>
+
+    <div class="engine">
+      <div class="engineicon">◇</div>
+      <div>
+        <strong>Bollinger Bands</strong>
+        <p>Studies volatility and price relative to recent ranges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card span-6">
+  <div class="cardhead">
+    <h3>02 · Learning engine</h3>
+    <span class="tag">MACHINE LEARNING</span>
+  </div>
+
+  <div class="engine">
+    <div class="engineicon">✧</div>
+    <div>
+      <strong>Pattern research</strong>
+      <p>
+        Future model will learn from historical features such as returns,
+        candle ranges, momentum and volatility.
+      </p>
+    </div>
+  </div>
+
+  <div class="list" style="margin-top:14px">
+    <div class="item"><strong>Model</strong><span>Not connected yet</span></div>
+    <div class="item"><strong>Training dataset</strong><span>Awaiting data</span></div>
+    <div class="item"><strong>Out-of-sample evaluation</strong><span>Not run</span></div>
+    <div class="item"><strong>Prediction confidence</strong><span>Unavailable</span></div>
+  </div>
+</section>
+
+<section class="card span-12">
+  <div class="cardhead">
+    <h3>Historical data preview</h3>
+    <span class="sub" id="previewStatus">Awaiting CSV</span>
+  </div>
+
+  <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Date / time</th>
+          <th>Open</th>
+          <th>High</th>
+          <th>Low</th>
+          <th>Close</th>
+          <th>Volume</th>
+        </tr>
+      </thead>
+      <tbody id="preview">
+        <tr><td colspan="6" class="sub">Upload a CSV to preview its latest rows.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card span-12">
+  <div class="cardhead">
+    <h3>Backtesting & model evaluation</h3>
+    <span class="tag">PLANNED</span>
+  </div>
+
+  <div class="statrow">
+    <div class="stat">
+      <div class="sub">Win rate</div>
+      <div class="metric">—</div>
+      <div class="sub">Not measured</div>
+    </div>
+    <div class="stat">
+      <div class="sub">Maximum drawdown</div>
+      <div class="metric">—</div>
+      <div class="sub">Not measured</div>
+    </div>
+    <div class="stat">
+      <div class="sub">Transaction costs</div>
+      <div class="metric">—</div>
+      <div class="sub">Not modelled yet</div>
+    </div>
+  </div>
+
+  <p class="sub" style="margin:13px 0 0">
+    Next backend milestone: calculate indicators, run historical simulations,
+    separate training and test periods, and report results with costs included.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  GoldMind AI · Educational research prototype · No live trading or order execution
+</footer>
+</div>
+
+<script>
+const fileInput = document.getElementById('csvFile');
+const preview = document.getElementById('preview');
+const statusBox = document.getElementById('dataStatus');
+
+const norm = s =>
+  String(s ?? '').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+
+function parseCSV(text) {
+  const lines = text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x => x.trim());
+
+  if (lines.length < 2) {
+    throw new Error('The CSV needs a header row and at least one data row.');
+  }
+
+  const split = line => {
+    const out = [];
+    let cur = '', q = false;
+
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+
+      if (c === '"' && line[i+1] === '"' && q) {
+        cur += '"';
+        i++;
+      } else if (c === '"') {
+        q = !q;
+      } else if (c === ',' && !q) {
+        out.push(cur.trim());
+        cur = '';
+      } else {
+        cur += c;
+      }
+    }
+
+    out.push(cur.trim());
+    return out;
+  };
+
+  const headers = split(lines[0]).map(norm);
+  const find = names => headers.findIndex(h => names.includes(h));
+
+  const closeI = find(['close','closingprice','last']);
+
+  if (closeI < 0) {
+    throw new Error('Could not find a Close column. Include a column named close.');
+  }
+
+  const indexes = {
+    date: find(['date','datetime','time','timestamp']),
+    open: find(['open']),
+    high: find(['high']),
+    low: find(['low']),
+    close: closeI,
+    volume: find(['volume','tickvolume'])
+  };
+
+  const rows = [];
+
+  for (const line of lines.slice(1)) {
+    const cells = split(line);
+    const close = Number(cells[closeI]);
+
+    if (!Number.isFinite(close)) continue;
+
+    const get = k => indexes[k] >= 0 ? (cells[indexes[k]] ?? '') : '—';
+
+    rows.push({
+      date: get('date') || '—',
+      open: get('open') || '—',
+      high: get('high') || '—',
+      low: get('low') || '—',
+      close,
+      volume: get('volume') || '—'
+    });
+  }
+
+  if (!rows.length) {
+    throw new Error('No valid numeric closing prices were found.');
+  }
+
+  return rows;
+}
+
+fileInput.addEventListener('change', async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  try {
+    const rows = parseCSV(await file.text());
+    const last = rows[rows.length - 1];
+
+    document.getElementById('latestPrice').textContent = last.close.toFixed(2);
+    document.getElementById('latestDate').textContent = last.date;
+    document.getElementById('rowCount').textContent = rows.length.toLocaleString();
+    document.getElementById('previewStatus').textContent = 'CSV loaded locally';
+
+    statusBox.textContent =
+      `Loaded ${rows.length.toLocaleString()} valid rows from ${file.name}. Data stays in this browser session.`;
+
+    preview.innerHTML = rows.slice(-8).reverse().map(r => `
+      <tr>
+        <td>${esc(r.date)}</td>
+        <td>${esc(r.open)}</td>
+        <td>${esc(r.high)}</td>
+        <td>${esc(r.low)}</td>
+        <td>${r.close.toFixed(2)}</td>
+        <td>${esc(r.volume)}</td>
+      </tr>
+    `).join('');
+
+  } catch (err) {
+    statusBox.textContent = err.message;
+    document.getElementById('previewStatus').textContent = 'CSV could not be read';
+  }
+});
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+document.getElementById('clearData').addEventListener('click', () => {
+  fileInput.value = '';
+
+  document.getElementById('latestPrice').textContent = '—';
+  document.getElementById('latestDate').textContent = '—';
+  document.getElementById('rowCount').textContent = '0';
+  document.getElementById('previewStatus').textContent = 'Awaiting CSV';
+
+  statusBox.textContent =
+    'No market data loaded yet. Upload a historical XAUUSD CSV to begin.';
+
+  preview.innerHTML =
+    '<tr><td colspan="6" class="sub">Upload a CSV to preview its latest rows.</td></tr>';
+});
+</script>
+</body>
+</html>
